@@ -25,3 +25,7 @@ backups/
 
 # System files
 .DS_Store
+# SSH private and public keys
+*.pub
+id_ed25519
+id_rsa
