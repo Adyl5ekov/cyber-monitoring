@@ -1,4 +1,27 @@
 *.log
 *.tmp
 .env
+__pycache__/
+venv/
 backups/
+.DS_Store
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+
+# Virtual environments
+venv/
+
+# Backups
+backups/
+
+# System files
+.DS_Store
