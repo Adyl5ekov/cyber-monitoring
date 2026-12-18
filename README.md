@@ -5,3 +5,4 @@
 - PHP 8.5-FPM
 - MySQL
 - Git
+- Контроль версий Git
