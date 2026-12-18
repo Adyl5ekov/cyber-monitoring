@@ -1,5 +1,6 @@
 <?php
 session_start();
+$tz = getenv('TZ') ?: 'Asia/Bishkek'; if (@date_default_timezone_set($tz) === false) { date_default_timezone_set('Asia/Bishkek'); }
 header('Content-Type: text/html; charset=utf-8');
 
 if (!isset($_SESSION['user'])) {
@@ -127,7 +128,11 @@ $snap = cm_collect_snapshot($actor);
         .ev-list { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
         .ev-list li { padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
         @media (max-width: 980px) { .services, .grid-main, .meters { grid-template-columns: 1fr; } }
-    </style>
+    
+        .standby-dim .card, .standby-dim .meter { opacity: .65; }
+        .pill.standby { background: #fef3c7; color: #92400e; }
+        .btn-standby { background: #fef3c7; border-color: #d97706; color: #92400e; }
+</style>
 </head>
 <body>
 <aside>
@@ -157,7 +162,7 @@ $snap = cm_collect_snapshot($actor);
         </div>
     </header>
 
-    <div class="content">
+    <div class="content<?= $snap['power_on'] ? '' : ' standby-dim' ?>" id="contentWrap">
         <div class="panel-head">
             <div>
                 <div style="font-size:11px;color:#64748b;letter-spacing:.08em;">КОНТУР УПРАВЛЕНИЯ ИНФРАСТРУКТУРОЙ</div>
@@ -338,8 +343,43 @@ async function pollTelemetry() {
     renderEvents(d.events);
 }
 
-document.getElementById('powerBtn').addEventListener('click', async (e) => {
+
+const hostName = <?= json_encode($snap['host']['hostname'], JSON_UNESCAPED_UNICODE) ?>;
+let isPowerOn = <?= $snap['power_on'] ? 'true' : 'false' ?>;
+
+function applyPowerState(on) {
+    isPowerOn = Boolean(on);
+    const btn = document.getElementById('powerBtn');
+    const title = document.getElementById('powerTitle');
+    const wrap = document.getElementById('contentWrap');
+    if (btn) {
+        btn.textContent = 'Питание сервера: ' + (isPowerOn ? 'ON' : 'STANDBY');
+        btn.classList.toggle('btn-standby', !isPowerOn);
+    }
+    if (wrap) wrap.classList.toggle('standby-dim', !isPowerOn);
+    if (title) {
+        title.textContent = (isPowerOn ? 'Сервер в сети' : 'Режим ожидания (STANDBY)') + ' · Узел ' + hostName;
+    }
+    document.querySelectorAll('#tab-overview .services .pill, #tab-services .pill').forEach(pill => {
+        if (!pill.dataset.origText) pill.dataset.origText = pill.textContent;
+        if (isPowerOn) {
+            pill.textContent = pill.dataset.origText;
+            pill.classList.remove('standby');
+        } else {
+            pill.textContent = 'Standby';
+            pill.classList.add('standby');
+        }
+    });
+}
+
+applyPowerState(isPowerOn);
+
+document.getElementById('powerBtn').addEventListener('click', async () => {
     const res = await fetch('?action=power', { method: 'POST' });
+    const d = await res.json();
+    applyPowerState(d.power_on);
+    if (typeof renderEvents === 'function') renderEvents(d.events);
+});
     const d = await res.json();
     e.target.textContent = 'Питание сервера: ' + (d.power_on ? 'ON' : 'STANDBY');
     renderEvents(d.events);
