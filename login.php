@@ -70,134 +70,84 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: flex;
             flex-direction: column;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: radial-gradient(circle at 50% 18%, #0c1f35 0%, #07111d 60%, #050c14 100%);
-            color: #e6eef8;
+            background: radial-gradient(circle at 50% 15%, #122d4d 0%, #060d16 65%, #03070c 100%);
+            color: #f8fafc;
         }
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 18px 36px;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-            background: rgba(7, 17, 29, 0.72);
-            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(4, 9, 15, 0.92);
         }
-        .brand {
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            font-size: 16px;
-            color: #f8fafc;
-            text-decoration: none;
-        }
-        .topbar-label {
-            font-size: 14px;
-            color: #94a3b8;
-        }
-        .main {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 32px 16px;
-        }
+        .brand { font-weight: 800; letter-spacing: 0.08em; font-size: 16px; color: #ffffff; text-decoration: none; }
+        .topbar-label { font-size: 14px; color: #e2e8f0; font-weight: 500; }
+        .main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
         .card {
             width: 100%;
             max-width: 440px;
-            background: rgba(13, 24, 38, 0.92);
-            border: 1px solid rgba(148, 163, 184, 0.18);
+            background: #0b1522;
+            border: 1.5px solid #334e68;
             border-radius: 16px;
             padding: 36px 34px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
         }
         .badge {
             display: inline-block;
-            padding: 5px 11px;
+            padding: 5px 12px;
             border-radius: 999px;
-            background: rgba(14, 116, 144, 0.22);
-            border: 1px solid rgba(34, 211, 238, 0.28);
-            color: #38bdf8;
+            background: #082f49;
+            border: 1px solid #38bdf8;
+            color: #7dd3fc;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             margin-bottom: 18px;
         }
-        h1 {
-            margin: 0 0 8px;
-            font-size: 30px;
-            font-weight: 700;
-            color: #f8fafc;
-        }
-        .subtitle {
-            margin: 0 0 26px;
-            font-size: 14px;
-            line-height: 1.5;
-            color: #94a3b8;
-        }
+        h1 { margin: 0 0 8px; font-size: 30px; font-weight: 700; color: #ffffff; }
+        .subtitle { margin: 0 0 26px; font-size: 14px; line-height: 1.5; color: #cbd5e1; }
         .alert {
             margin-bottom: 18px;
-            padding: 11px 14px;
+            padding: 12px 14px;
             border-radius: 10px;
-            background: rgba(239, 68, 68, 0.14);
-            border: 1px solid rgba(248, 113, 113, 0.35);
-            color: #fecaca;
-            font-size: 14px;
-        }
-        .field {
-            margin-bottom: 18px;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
+            background: #3b0d14;
+            border: 1.5px solid #f87171;
+            color: #fee2e2;
             font-size: 14px;
             font-weight: 500;
-            color: #cbd5e1;
         }
+        .field { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #f1f5f9; }
         input {
             width: 100%;
             padding: 13px 15px;
             border-radius: 10px;
-            border: 1px solid rgba(148, 163, 184, 0.24);
-            background: #08121e;
-            color: #f8fafc;
+            border: 1.5px solid #475569;
+            background: #040911;
+            color: #ffffff;
             font-size: 15px;
             outline: none;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
-        input::placeholder {
-            color: #64748b;
-        }
-        input:focus {
-            border-color: #0ea5e9;
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
-        }
+        input::placeholder { color: #94a3b8; }
+        input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3); }
         .btn-submit {
             width: 100%;
             margin-top: 6px;
             padding: 14px 18px;
-            border: 0;
+            border: 1px solid #7dd3fc;
             border-radius: 10px;
-            background: #0284c7;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.15s ease;
-        }
-        .btn-submit:hover {
             background: #0369a1;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
         }
-        .back-link {
-            display: block;
-            margin-top: 22px;
-            text-align: center;
-            color: #94a3b8;
-            font-size: 14px;
-            text-decoration: none;
-        }
-        .back-link:hover {
-            color: #e2e8f0;
-        }
+        .btn-submit:hover { background: #0284c7; }
+        .links { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; text-align: center; font-size: 14px; }
+        .links a { color: #bae6fd; text-decoration: none; font-weight: 500; }
+        .links a:hover { color: #ffffff; text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -228,7 +178,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button class="btn-submit" type="submit">Войти в систему →</button>
             </form>
 
-            <a class="back-link" href="index.php">← Вернуться на главную</a>
+            <div class="links">
+                <a href="register.php">Нет аккаунта? Зарегистрироваться</a>
+                <a href="index.php">← Вернуться на главную</a>
+            </div>
         </section>
     </main>
 </body>
